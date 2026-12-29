@@ -1,0 +1,23 @@
+@if (editing()) {
+  <form class="stack" (submit)="submit($event)">
+    <div>
+      <label class="label" for="answer">Ta légende pour cette image</label>
+      <textarea
+        id="answer"
+        class="field"
+        rows="3"
+        [attr.maxlength]="maxLength"
+        [value]="draft()"
+        (input)="draft.set($any($event.target).value)"
+      ></textarea>
+      <p class="muted count">{{ draft().length }} / {{ maxLength }}</p>
+    </div>
+    <button class="btn" [disabled]="empty() || busy()">Envoyer ma légende</button>
+  </form>
+} @else {
+  <div class="sent">
+    <p class="muted">Ta légende est envoyée</p>
+    <p class="sent__text">{{ sent() }}</p>
+    <button type="button" class="btn btn--quiet" (click)="editing.set(true)">Modifier</button>
+  </div>
+}

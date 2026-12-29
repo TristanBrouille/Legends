@@ -1,0 +1,21 @@
+<h2>Laquelle est la plus marrante ?</h2>
+<ul>
+  @for (answer of answers(); track answer.id) {
+    <li>
+      <button
+        type="button"
+        [class.chosen]="answer.id === myVote()"
+        [attr.aria-pressed]="answer.id === myVote()"
+        [disabled]="answer.mine || busy()"
+        (click)="vote.emit(answer.id)"
+      >
+        <span>{{ answer.text }}</span>
+        @if (answer.mine) {
+          <small>C'est la tienne</small>
+        } @else if (answer.id === myVote()) {
+          <small>Ton vote</small>
+        }
+      </button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,95 @@
+<section class="invite">
+  <app-qr-code [text]="link()" />
+  <div>
+    <p>Scannez, ou entrez le code</p>
+    <strong class="code">{{ room().code }}</strong>
+    <button type="button" class="invite__share" (click)="share()">
+      {{ copied() ? 'Lien copié' : 'Partager le lien' }}
+    </button>
+  </div>
+</section>
+
+<section>
+  <h2>{{ room().players.length }} {{ room().players.length > 1 ? 'joueurs' : 'joueur' }}</h2>
+  <ul class="players">
+    @for (player of room().players; track player.id) {
+      <li [class.away]="!player.connected">
+        <span class="players__name">{{ player.name }}</span>
+        @if (player.id === room().hostId) {
+          <span class="muted">hôte</span>
+        } @else if (!player.connected) {
+          <span class="muted">déconnecté</span>
+        }
+        @if (isHost() && player.id !== room().myId) {
+          <button
+            type="button"
+            (click)="kick.emit(player.id)"
+            [attr.aria-label]="'Exclure ' + player.name"
+          >
+            Exclure
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2 id="level">Niveau</h2>
+  <div class="levels" role="radiogroup" aria-labelledby="level">
+    @for (option of levels; track option.level) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="option.level === room().settings.level"
+        [class.chosen]="option.level === room().settings.level"
+        [disabled]="!isHost() || busy()"
+        (click)="chooseLevel(option.level)"
+      >
+        <strong>{{ option.name }}</strong>
+        <span>{{ option.summary }}</span>
+      </button>
+    }
+  </div>
+</section>
+
+<section>
+  <h2>Réglages</h2>
+  <div class="settings">
+    @for (field of fields; track field.key) {
+      <label [attr.for]="field.key">{{ field.label }}</label>
+      @if (isHost()) {
+        <select
+          class="field"
+          [id]="field.key"
+          [disabled]="busy()"
+          (change)="change(field.key, $any($event.target).value)"
+        >
+          @for (option of field.options; track option) {
+            <option [value]="option" [selected]="option === room().settings[field.key]">
+              {{ option }}{{ field.unit }}
+            </option>
+          }
+        </select>
+      } @else {
+        <strong>{{ room().settings[field.key] }}{{ field.unit }}</strong>
+      }
+    }
+  </div>
+  <p class="muted rule">
+    La meilleure légende distribue, et de plus en plus à chaque victoire. Zéro vote ou pas de
+    légende : c'est un bide, et ça se paie. Plus vous êtes nombreux, plus il y a à distribuer.
+  </p>
+</section>
+
+@if (isHost()) {
+  <button type="button" class="btn" [disabled]="missing() > 0 || busy()" (click)="start.emit()">
+    @if (missing() > 0) {
+      Encore {{ missing() }} {{ missing() > 1 ? 'joueurs' : 'joueur' }} pour commencer
+    } @else {
+      Lancer la partie
+    }
+  </button>
+} @else {
+  <p class="wait">L'hôte lance la partie quand tout le monde est là.</p>
+}

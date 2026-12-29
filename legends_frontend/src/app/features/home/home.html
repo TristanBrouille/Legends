@@ -1,0 +1,52 @@
+<div class="home">
+  <header>
+    <div class="photo" aria-hidden="true">
+      <span class="photo__face">:|</span>
+      <span class="photo__caption">Moi, après « juste un verre »</span>
+    </div>
+    <h1>Legends</h1>
+    <p>Une image, vos pires légendes, un vote. Le gagnant distribue les gorgées.</p>
+  </header>
+
+  <form class="stack" (submit)="create($event)">
+    <div>
+      <label class="label" for="name">Ton pseudo</label>
+      <input
+        id="name"
+        class="field"
+        maxlength="16"
+        autocomplete="nickname"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+      />
+    </div>
+    <button class="btn" [disabled]="!hasName() || busy()">Créer un salon</button>
+  </form>
+
+  <form class="join" (submit)="join($event)">
+    <label class="label" for="code">Rejoindre avec un code</label>
+    <div class="join__row">
+      <input
+        id="code"
+        class="field code"
+        maxlength="4"
+        placeholder="ABCD"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        [value]="code()"
+        (input)="setCode($any($event.target))"
+      />
+      <button class="btn" [disabled]="!canJoin() || busy()">Rejoindre</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <p class="muted note">
+    Réservé aux adultes. Ça marche aussi bien avec du sirop : chacun boit ce qu'il veut, et personne
+    ne conduit après avoir bu.
+  </p>
+</div>

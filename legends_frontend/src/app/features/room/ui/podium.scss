@@ -1,0 +1,49 @@
+:host {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1rem;
+}
+
+h2 {
+  font-size: clamp(2.6rem, 13vw, 3.8rem);
+  overflow-wrap: anywhere;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--bottle-light);
+}
+
+li > :last-child {
+  text-align: right;
+}
+
+.rank {
+  font-size: 1.6rem;
+  font-stretch: 78%;
+  font-weight: 800;
+}
+
+.name {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.first {
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--lager);
+  color: var(--ink);
+}
+
+.shamed {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--tomato);
+  color: var(--ink);
+  font-weight: 650;
+}

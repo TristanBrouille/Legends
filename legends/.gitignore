@@ -1,0 +1,6 @@
+target/
+.idea
+*.iml
+.vscode/
+# Genere par "npm run build" dans legends_frontend
+src/main/resources/static/

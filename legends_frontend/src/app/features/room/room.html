@@ -1,0 +1,140 @@
+@if (store.needsName()) {
+  <form class="stack join" (submit)="join($event)">
+    <h1>Salon {{ code().toUpperCase() }}</h1>
+    <div>
+      <label class="label" for="name">Ton pseudo</label>
+      <input
+        id="name"
+        class="field"
+        maxlength="16"
+        autocomplete="nickname"
+        [value]="name()"
+        (input)="name.set($any($event.target).value)"
+      />
+    </div>
+    <button class="btn" [disabled]="!name().trim() || store.busy()">Entrer dans le salon</button>
+    <button type="button" class="btn btn--quiet" (click)="goHome()">Retour à l'accueil</button>
+  </form>
+} @else if (store.room(); as room) {
+  <header class="bar">
+    @if (inRound()) {
+      <span>Manche {{ room.round }} sur {{ room.settings.rounds }}</span>
+    } @else {
+      <span>Salon {{ room.code }}</span>
+    }
+    <button type="button" class="bar__leave" (click)="leave()">
+      {{ confirmLeave() ? 'Confirmer ?' : 'Quitter' }}
+    </button>
+  </header>
+
+  @if (timed() && store.remainingSeconds() !== null) {
+    <div class="timer" [class.timer--low]="store.remainingSeconds()! <= 10">
+      <strong role="timer">{{ store.remainingSeconds() }} s</strong>
+      <span>{{ doneCount() }} sur {{ room.players.length }} ont fini</span>
+    </div>
+  }
+
+  <div class="stack">
+    @if (showPhoto() && room.image; as image) {
+      <app-photo [image]="image" [compact]="room.phase !== 'WRITING'" />
+    }
+
+    @switch (room.phase) {
+      @case ('LOBBY') {
+        <app-lobby
+          [room]="room"
+          [isHost]="store.isHost()"
+          [busy]="store.busy()"
+          (settingsChange)="store.saveSettings($event)"
+          (kick)="store.kick($event)"
+          (start)="store.act('next')"
+        />
+      }
+      @case ('WRITING') {
+        <app-writing
+          [sent]="room.myAnswer"
+          [remaining]="store.remainingSeconds()"
+          [busy]="store.busy()"
+          (answer)="store.act('answer', { text: $event })"
+        />
+      }
+      @case ('VOTING') {
+        <app-voting
+          [answers]="room.answers"
+          [myVote]="room.myVote"
+          [busy]="store.busy()"
+          (vote)="store.act('vote', { answerId: $event })"
+        />
+      }
+      @case ('RESULTS') {
+        <app-results
+          [room]="room"
+          [isHost]="store.isHost()"
+          [busy]="store.busy()"
+          (distribute)="store.act('distribution', { sips: $event })"
+          (next)="store.act('wheel')"
+          (finish)="store.act('finish')"
+        />
+      }
+      @case ('WHEEL') {
+        @if (room.wheel; as wheel) {
+          <app-wheel
+            [turn]="wheel"
+            [room]="room"
+            [isHost]="store.isHost()"
+            [busy]="store.busy()"
+            (spin)="store.act('wheel/spin')"
+            (give)="store.act('wheel/target', { playerId: $event })"
+            (next)="store.act('next')"
+            (finish)="store.act('finish')"
+          />
+        }
+      }
+      @case ('FINISHED') {
+        <app-podium
+          [players]="room.players"
+          [level]="room.settings.level"
+          [isHost]="store.isHost()"
+          [busy]="store.busy()"
+          (restart)="store.act('restart')"
+        />
+      }
+    }
+
+    @if (showPhoto() && room.activeChallenges.length) {
+      <app-challenges [challenges]="room.activeChallenges" [myId]="room.myId" />
+    }
+
+    @if (timed()) {
+      @if (waitingFor()) {
+        <p class="muted waiting">On attend : {{ waitingFor() }}</p>
+      }
+      @if (store.isHost()) {
+        <div class="host">
+          @if (room.phase === 'WRITING' && doneCount() === 0) {
+            <button type="button" class="btn btn--quiet" (click)="store.act('image')">
+              Changer l'image
+            </button>
+          }
+          <button type="button" class="btn btn--quiet" (click)="store.act('skip')">
+            Passer à la suite
+          </button>
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <p class="muted">Connexion au salon…</p>
+}
+
+<div class="toasts" aria-live="polite">
+  @if (!store.online()) {
+    <p>Connexion perdue, on réessaie…</p>
+  }
+  @if (store.error()) {
+    <p>
+      {{ store.error() }}
+      <button type="button" (click)="store.error.set('')">Fermer</button>
+    </p>
+  }
+</div>

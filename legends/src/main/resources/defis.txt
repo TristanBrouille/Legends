@@ -1,0 +1,133 @@
+# Les cartes de la roue. Une carte par ligne : TYPE | DURÉE | texte
+#   PRENDRE    défi pour la personne qui lance la roue
+#   DONNER     défi qu'elle donne à quelqu'un (le texte s'adresse à la cible)
+#   CHANCE     bonne nouvelle pour la personne qui lance
+#   MALCHANCE  mauvaise nouvelle pour la personne qui lance
+# DURÉE : nombre de manches, 0 pour tout de suite, fin pour toute la partie.
+# {1}, {2}, {3} deviennent « 1 gorgée », « 2 gorgées »... selon le niveau (doublés en Costaud, points de honte
+# en Sans alcool). {unites} devient « gorgées » ou « points de honte ». Écris « prends {1} », pas « bois {1} ».
+# Ajoute, retire ou modifie des lignes, puis relance le serveur.
+
+PRENDRE | 4 | Parle avec l'accent de ton choix. Oubli : {1}.
+PRENDRE | 4 | Interdit de dire « oui » ou « non ». Oubli : {1}.
+PRENDRE | 4 | Parle de toi à la troisième personne. Oubli : {1}.
+PRENDRE | 5 | Commence chaque phrase par « Selon mes sources ». Oubli : {1}.
+PRENDRE | 4 | Lève la main et attends qu'on t'interroge avant de parler. Oubli : {1}.
+PRENDRE | 5 | Dès que quelqu'un dit ton prénom, réponds « Présent ! ». Oubli : {1}.
+PRENDRE | fin | Le groupe te choisit un mot interdit. Chaque fois que tu le dis : {1}.
+PRENDRE | 3 | Parle uniquement en chuchotant. Oubli : {1}.
+PRENDRE | 4 | Applaudis chaque personne qui prend des {unites}. Oubli : {1}.
+PRENDRE | 3 | Garde une main sur la tête dès que tu parles. Oubli : {1}.
+PRENDRE | 0 | Raconte ta plus belle honte en trente secondes, ou prends {2}.
+PRENDRE | 0 | Commente en direct, façon match de foot, ce que fait la personne à ta gauche. Trente secondes.
+PRENDRE | 0 | Chante le refrain de la dernière chanson que tu as écoutée, ou prends {2}.
+PRENDRE | 0 | Raconte une blague. Si personne ne rit, prends {2}. Si quelqu'un rit, il prend {1}.
+PRENDRE | 0 | Fais deviner un film en mime, en trente secondes. Trouvé : distribue {2}. Raté : prends {2}.
+PRENDRE | 0 | Cite cinq marques de céréales en dix secondes, ou prends {1}.
+PRENDRE | 0 | Trinque avec tout le monde en disant « santé » d'une façon différente à chaque fois.
+PRENDRE | 0 | Fais ton plus beau clin d'œil à quelqu'un. S'il rit, il prend {1}.
+PRENDRE | 0 | Montre ton meilleur pas de danse.
+PRENDRE | 0 | Fais deviner ton plat préféré sans parler. Trouvé : distribue {1}.
+PRENDRE | 4 | Dis « miam » chaque fois que tu prends ton verre. Oubli : {1}.
+PRENDRE | 3 | Tape dans la main de la personne à ta gauche au début de chaque manche. Oubli : {1}.
+PRENDRE | 0 | Envoie un vocal où tu chantes au dernier groupe où tu as écrit, ou prends {3}.
+PRENDRE | 0 | Laisse le groupe choisir ta photo de profil jusqu'à demain, ou prends {3}.
+PRENDRE | 0 | Lis à voix haute le dernier message que tu as envoyé, ou prends {3}.
+PRENDRE | 0 | Classe tout le monde du plus drôle au moins drôle, ou prends {3}. La dernière place distribue {2}.
+PRENDRE | 0 | Dis qui, ici, tu n'appellerais jamais pour un déménagement, et pourquoi. Ou prends {3}.
+PRENDRE | 5 | Interdit de dire « je », « moi » ou « mon ». Oubli : {1}.
+PRENDRE | 4 | Chante le prénom de la personne avant de lui parler. Oubli : {1}.
+PRENDRE | fin | Demande pardon à ta chaise chaque fois que tu te lèves. Oubli : {1}.
+
+DONNER | 4 | Parle comme un robot. Oubli : {1}.
+DONNER | 5 | Termine toutes tes phrases par « mon capitaine ». Oubli : {1}.
+DONNER | 4 | Fais un compliment à la personne qui t'a donné ce défi chaque fois que tu lui parles. Oubli : {1}.
+DONNER | 4 | Interdit de montrer quelqu'un ou quelque chose du doigt. Oubli : {1}.
+DONNER | 3 | Répète le dernier mot de chaque phrase qu'on t'adresse. Oubli : {1}.
+DONNER | 5 | Annonce en grande pompe la personne qui t'a donné ce défi chaque fois qu'elle se lève. Oubli : {1}.
+DONNER | 3 | Parle comme au Moyen Âge. Oubli : {1}.
+DONNER | 3 | Interdit de rire. Chaque rire : {1}.
+DONNER | 4 | Toutes tes légendes doivent parler d'un animal. Oubli : {2}.
+DONNER | 3 | Toutes tes légendes doivent rimer. Sinon : {2}.
+DONNER | 0 | Fais un compliment sincère à chaque personne autour de la table.
+DONNER | 0 | Imite un animal choisi par le groupe pendant dix secondes, ou prends {2}.
+DONNER | 0 | Raconte un film connu en le rendant méconnaissable. La première personne qui trouve distribue {2}.
+DONNER | 0 | Improvise un rap de quatre lignes sur la soirée, ou prends {3}.
+DONNER | 0 | Fais rire quelqu'un en moins de vingt secondes. Réussi : distribue {2}. Raté : prends {2}.
+DONNER | 0 | Raconte ta meilleure anecdote de vacances en trente secondes.
+DONNER | 0 | Garde ta tête de photo d'identité pendant dix secondes.
+DONNER | 0 | Donne trois qualités de la personne à ta droite.
+DONNER | 0 | Cite cinq capitales en dix secondes, ou prends {1}.
+DONNER | 3 | Lève-toi pour applaudir le gagnant de chaque manche. Oubli : {1}.
+DONNER | 3 | Fais un bruitage chaque fois que tu prends ton verre. Oubli : {1}.
+DONNER | 5 | Avocat commis d'office : défends la personne qui t'a donné ce défi, même quand elle a tort. Oubli : {1}.
+DONNER | 4 | Contredis tout ce que dit la personne à ta gauche. Oubli : {1}.
+DONNER | 3 | Parle uniquement en posant des questions. Oubli : {1}.
+DONNER | 4 | Toutes tes légendes doivent complimenter la personne qui t'a donné ce défi. Sinon : {2}.
+DONNER | fin | Quand quelqu'un crie « service ! », réponds « tout de suite, chef ! ». Oubli : {1}.
+DONNER | 0 | Imite la personne qui t'a donné ce défi. Si le groupe valide, elle prend {3}. Sinon, c'est toi.
+DONNER | 0 | Avoue ta dernière recherche sur Internet, ou prends {3}.
+DONNER | 0 | Laisse le groupe écrire ta prochaine story, ou prends {3}.
+DONNER | 0 | Duel de regards avec la personne qui t'a donné ce défi. Qui rit ou détourne les yeux prend {3}.
+
+CHANCE | 4 | Immunité : tes bides ne te coûtent rien.
+CHANCE | 3 | Miroir : tout ce qu'on te donne repart à l'envoyeur.
+CHANCE | 4 | Ange gardien : choisis quelqu'un, qui prend la moitié de ce qu'on te donne, arrondie au-dessus.
+CHANCE | 5 | Invente une règle pour tout le monde. Oubli : {1}.
+CHANCE | 4 | Duo : choisis quelqu'un. Chaque fois que cette personne gagne une manche, tu distribues {1}.
+CHANCE | 4 | Mot piège : choisis un mot et annonce-le. Qui le dit prend {1}.
+CHANCE | 4 | Majesté : on te vouvoie. Oubli : {1}.
+CHANCE | 5 | Pouce magique : pose ton pouce sur la table quand tu veux. La dernière personne à t'imiter prend {1}.
+CHANCE | 4 | Maître des questions : qui répond à une de tes questions prend {1}.
+CHANCE | 3 | La musique, c'est toi qui choisis. Qui râle prend {1}.
+CHANCE | fin | Joker : refuse un défi quand tu veux, une seule fois, sans conséquence.
+CHANCE | 0 | Distribue {3} à qui tu veux.
+CHANCE | 0 | Tout le monde prend {1}, sauf toi.
+CHANCE | 0 | Les deux personnes à côté de toi prennent {2} chacune.
+CHANCE | 0 | Pose une question à quelqu'un : la vérité, ou {2}.
+CHANCE | 0 | Distribue {1} à la personne qui a le rire le plus bruyant.
+CHANCE | 0 | Chaque personne te fait un compliment. Qui sèche prend {1}.
+CHANCE | 0 | Choisis deux personnes : elles trinquent ensemble et prennent {1}.
+CHANCE | 0 | Toutes les personnes qui portent du noir prennent {1}.
+CHANCE | 0 | Toutes les personnes qui ont un A dans leur prénom prennent {1}.
+CHANCE | 0 | Pierre-feuille-ciseaux contre qui tu veux. Qui perd prend {2}.
+CHANCE | 3 | Choisis un mot que tout le monde crie au début de chaque manche. La dernière personne prend {1}.
+CHANCE | 0 | Vengeance : la dernière personne qui t'a fait prendre des {unites} en prend {3} à son tour.
+CHANCE | 0 | Choisis deux personnes et un sujet absurde. Trente secondes de débat, le groupe vote, qui perd prend {3}.
+CHANCE | 0 | Pose une question gênante à deux personnes : la vérité, ou {3} chacune.
+CHANCE | 5 | Radar : choisis quelqu'un. Chaque fois que cette personne touche son téléphone, elle prend {1}.
+CHANCE | 4 | Télécommande : une fois par manche, coupe le son de quelqu'un pendant une minute. S'il parle : {1}.
+CHANCE | 5 | Parasite : à chacun de tes bides, choisis quelqu'un qui prend {1} aussi.
+CHANCE | 4 | Impôt : la personne qui gagne la manche prend {1}, sauf si c'est toi.
+CHANCE | fin | Rancune : choisis ta némésis. À chacun de ses bides, elle prend {1} de plus.
+
+MALCHANCE | 4 | Aimant : quand la personne à ta droite prend des {unites}, prends {1} aussi.
+MALCHANCE | 4 | Interdit de dire un prénom. Oubli : {1}.
+MALCHANCE | 4 | Ton téléphone reste face contre table entre les manches. Oubli : {1}.
+MALCHANCE | fin | La personne à ta droite te choisit un surnom. Si tu ne réponds pas à ce surnom : {1}.
+MALCHANCE | 4 | Interdit de croiser les bras ou les jambes. Oubli : {1}.
+MALCHANCE | 4 | Interdit de poser une question. Oubli : {1}.
+MALCHANCE | 3 | Parle en rimes. Phrase sans rime : {1}.
+MALCHANCE | 5 | Demande la permission avant de toucher ton verre. Oubli : {1}.
+MALCHANCE | 4 | Double peine : à chaque bide, prends {1} de plus.
+MALCHANCE | 5 | Boomerang : quand tu gagnes une manche, prends {1} aussi.
+MALCHANCE | 3 | Tes légendes font cinq mots maximum. Sinon : {2}.
+MALCHANCE | 0 | Prends {3}. C'est la vie.
+MALCHANCE | 0 | Le groupe te pose une question : la vérité, ou {2}.
+MALCHANCE | 0 | Va chercher de l'eau ou à grignoter pour tout le monde.
+MALCHANCE | 0 | La personne en tête du classement te donne {2}. Si c'est toi, prends-les quand même.
+MALCHANCE | 0 | Prends {1}. Franchement, tu t'en sors bien.
+MALCHANCE | 0 | Raconte ta dernière petite galère. Si personne ne te plaint, prends {1}.
+MALCHANCE | 0 | Échange ta place avec la personne la plus loin de toi.
+MALCHANCE | 0 | Fais une phrase de sept mots sans la lettre E, ou prends {1}.
+MALCHANCE | 0 | Présente tes excuses à ton verre, avec sincérité.
+MALCHANCE | 3 | Tu ne touches ton verre que de la main gauche. Oubli : {1}.
+MALCHANCE | 3 | Soupire « hélas » très fort au début de chaque manche. Oubli : {1}.
+MALCHANCE | 0 | Tribunal : trois personnes t'accusent d'un crime ridicule. Si le groupe te juge coupable, prends {3}.
+MALCHANCE | 0 | Ferme les yeux, le groupe désigne quelqu'un. Tu devines qui : cette personne prend {3}. Raté : c'est toi.
+MALCHANCE | 5 | Bouc émissaire : à chaque égalité et à chaque manche sans gagnant, prends {2}.
+MALCHANCE | 4 | Dette : prends {1} à chaque manche que tu ne gagnes pas. Une victoire efface tout.
+MALCHANCE | 4 | Chaque fois que tu dis « quoi », « hein » ou « pardon », prends {1}.
+MALCHANCE | 3 | Tes légendes ne doivent pas contenir la lettre E. Sinon : {2}.
+MALCHANCE | 4 | Silence radio : interdit de parler entre l'image et la fin du vote. Oubli : {1}.
+MALCHANCE | fin | Le groupe t'invente une danse de la victoire. Tu la fais chaque fois que tu gagnes. Oubli : {2}.

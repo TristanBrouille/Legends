@@ -1,0 +1,16 @@
+<figure [class.compact]="compact()">
+  @if (state() === 'failed') {
+    <p>L'image ne s'est pas chargée. L'hôte peut en changer tant que personne n'a répondu.</p>
+  } @else {
+    <img
+      alt="L'image à légender"
+      [src]="image().url"
+      [class.ready]="state() === 'ready'"
+      (load)="state.set('ready')"
+      (error)="state.set('failed')"
+    />
+  }
+  <figcaption>
+    Photo : <a [href]="image().creditUrl" target="_blank" rel="noopener">{{ image().credit }}</a>
+  </figcaption>
+</figure>

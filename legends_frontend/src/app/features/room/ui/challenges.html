@@ -1,0 +1,11 @@
+<h2>Défis en cours</h2>
+<ul>
+  @for (row of rows(); track $index) {
+    <li [class.mine]="row.mine">
+      <p>
+        <strong>{{ row.mine ? 'Toi' : row.playerName }}</strong> <small>{{ row.left }}</small>
+      </p>
+      <p>{{ row.text }}</p>
+    </li>
+  }
+</ul>

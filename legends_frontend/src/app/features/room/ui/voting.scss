@@ -1,0 +1,36 @@
+:host,
+ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+button {
+  display: grid;
+  width: 100%;
+  min-height: 60px;
+  align-content: center;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--foam);
+  color: var(--ink);
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.chosen {
+  background: var(--lager);
+}
+
+li:has(small) button:not(.chosen) {
+  background: var(--bottle-light);
+  color: var(--foam);
+}
+
+small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}

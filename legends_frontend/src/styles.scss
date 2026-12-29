@@ -1,0 +1,147 @@
+@use '@fontsource-variable/bricolage-grotesque/wdth.css';
+
+:root {
+  color-scheme: dark;
+  --bottle: #0e3b2e;
+  --bottle-deep: #092a20;
+  --bottle-light: #1a5442;
+  --foam: #f4f8ee;
+  --ink: #10241c;
+  --lager: #ffc62e;
+  --tomato: #ff5d3b;
+  --muted: #a9c7ba;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bottle);
+  color: var(--foam);
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  overscroll-behavior-y: contain;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.9rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lager);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--lager);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 750;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background: var(--bottle-light);
+    color: var(--muted);
+    cursor: default;
+  }
+}
+
+.btn--quiet {
+  min-height: 48px;
+  background: transparent;
+  color: var(--foam);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--foam);
+  color: var(--ink);
+
+  &::placeholder {
+    color: #5c7268;
+  }
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 650;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

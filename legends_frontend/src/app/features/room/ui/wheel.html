@@ -1,0 +1,66 @@
+<h2 aria-live="polite">{{ title() }}</h2>
+
+@if (landed() && turn().challenge; as challenge) {
+  <div class="card" [attr.data-kind]="challenge.kind">
+    <p>{{ challenge.text }}</p>
+    <p class="card__duration">{{ duration() }}</p>
+  </div>
+
+  @if (targets().length) {
+    <div class="targets">
+      <p class="label">À qui tu le donnes ?</p>
+      @for (target of targets(); track target.id) {
+        <button type="button" [disabled]="busy()" (click)="give.emit(target.id)">
+          {{ target.name }}
+        </button>
+      }
+    </div>
+  }
+  <p class="muted note">Un défi ne te dit rien ? Tu peux toujours le refuser.</p>
+} @else {
+  <div class="wheel">
+    <svg viewBox="-104 -104 208 208" aria-hidden="true">
+      <g class="disc" [style.transform]="rotation()">
+        @for (slice of slices; track slice.index) {
+          <g [attr.transform]="slice.transform" [attr.data-kind]="slice.kind">
+            <path [attr.d]="slice.path" />
+            <text transform="rotate(-75)" x="80" y="4">{{ slice.label }}</text>
+          </g>
+        }
+        <circle class="hub" r="13" />
+      </g>
+      <path class="pointer" d="M-10 -104H10L0 -84Z" />
+    </svg>
+  </div>
+
+  @if (turn().challenge) {
+    <p class="muted wait">Ça tourne…</p>
+  } @else if (mine()) {
+    <button type="button" class="btn" [disabled]="busy()" (click)="spin.emit()">
+      Lancer la roue
+    </button>
+  } @else {
+    <p class="muted wait">{{ turn().spinnerName }} doit lancer la roue.</p>
+  }
+}
+
+@if (isHost()) {
+  <div>
+    @if (landed()) {
+      <button type="button" class="btn" [disabled]="busy()" (click)="next.emit()">
+        {{ isLast() ? 'Voir le classement' : 'Manche suivante' }}
+      </button>
+      @if (!isLast()) {
+        <button type="button" class="btn btn--quiet" [disabled]="busy()" (click)="finish.emit()">
+          Arrêter la partie ici
+        </button>
+      }
+    } @else if (!turn().challenge && !mine()) {
+      <button type="button" class="btn btn--quiet" [disabled]="busy()" (click)="next.emit()">
+        Passer la roue
+      </button>
+    }
+  </div>
+} @else if (landed()) {
+  <p class="muted wait">L'hôte lance la suite.</p>
+}

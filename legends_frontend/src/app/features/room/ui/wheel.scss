@@ -1,0 +1,120 @@
+:host {
+  display: grid;
+  gap: 1.25rem;
+}
+
+h2 {
+  font-size: 2.4rem;
+  overflow-wrap: anywhere;
+}
+
+[data-kind='TAKE'] {
+  --kind: var(--foam);
+}
+
+[data-kind='GIVE'] {
+  --kind: #8fd0ff;
+}
+
+[data-kind='LUCK'] {
+  --kind: var(--lager);
+}
+
+[data-kind='BAD_LUCK'] {
+  --kind: var(--tomato);
+}
+
+.wheel {
+  max-width: 360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+svg {
+  display: block;
+  width: 100%;
+}
+
+.disc {
+  transform-origin: 0 0;
+  /* Même durée que SPIN_MS dans wheel.ts. */
+  transition: transform 3.8s cubic-bezier(0.12, 0.7, 0.1, 1);
+}
+
+.disc path {
+  fill: var(--kind);
+  stroke: var(--bottle);
+  stroke-width: 1.5;
+}
+
+text {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-stretch: 78%;
+  font-weight: 750;
+  text-anchor: end;
+}
+
+.hub,
+.pointer {
+  fill: var(--bottle-deep);
+}
+
+.pointer {
+  stroke: var(--foam);
+  stroke-width: 2;
+}
+
+.card {
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--kind);
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  animation: reveal 0.35s ease-out;
+}
+
+.card__duration {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@keyframes reveal {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+.targets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+
+  .label {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  button {
+    min-height: 52px;
+    padding: 0.4rem 0.6rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--foam);
+    color: var(--ink);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+}
+
+.wait {
+  text-align: center;
+}
+
+.note {
+  font-size: 0.95rem;
+}

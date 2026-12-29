@@ -1,0 +1,120 @@
+:host {
+  display: grid;
+  gap: 1.25rem;
+}
+
+h2 {
+  font-size: 2.4rem;
+}
+
+.give {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--foam);
+  color: var(--ink);
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr 48px 2rem 48px;
+    align-items: center;
+    min-height: 56px;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+
+    span {
+      text-align: left;
+    }
+  }
+
+  li button {
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--foam);
+    font-size: 1.5rem;
+    line-height: 1;
+
+    &:disabled {
+      opacity: 0.25;
+    }
+  }
+
+  .btn:disabled {
+    background: #d5dfd7;
+    color: #44584e;
+  }
+}
+
+.give__title {
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.awards {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 1.15rem;
+
+  strong {
+    color: var(--lager);
+  }
+}
+
+.answers li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--bottle-light);
+  overflow-wrap: anywhere;
+
+  span {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+.answers .winner {
+  margin-bottom: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--lager);
+  color: var(--ink);
+
+  span {
+    font-size: 1.35rem;
+    font-weight: 750;
+    line-height: 1.2;
+  }
+
+  small {
+    color: var(--ink);
+  }
+}
+
+.flops {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--tomato);
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+
+  strong {
+    display: block;
+    font-size: 1.2rem;
+  }
+}
+
+.wait {
+  text-align: center;
+}

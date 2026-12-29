@@ -1,0 +1,106 @@
+:host {
+  display: grid;
+  gap: 2rem;
+}
+
+.invite {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.code {
+  display: block;
+  color: var(--lager);
+  font-size: clamp(2.6rem, 14.5vw, 4.4rem);
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.invite__share,
+.players button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+}
+
+.players li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  border-top: 1px solid var(--bottle-light);
+}
+
+.players__name {
+  font-weight: 650;
+}
+
+.players button {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.away .players__name {
+  opacity: 0.55;
+}
+
+.levels {
+  display: grid;
+  gap: 0.6rem;
+
+  button {
+    display: grid;
+    gap: 0.15rem;
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--bottle-light);
+    text-align: left;
+  }
+
+  strong {
+    font-size: 1.15rem;
+  }
+
+  span {
+    font-size: 0.95rem;
+  }
+
+  .chosen {
+    background: var(--lager);
+    color: var(--ink);
+  }
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 6.5rem;
+  gap: 0.6rem 1rem;
+  align-items: center;
+
+  .field {
+    min-height: 48px;
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+.rule {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.wait {
+  text-align: center;
+  font-weight: 650;
+}

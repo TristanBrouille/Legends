@@ -1,0 +1,26 @@
+<h2>{{ title() }}</h2>
+<ol>
+  @for (player of ranking(); track player.id) {
+    <li [class.first]="player.rank === 1 && player.wins > 0">
+      <span class="rank">{{ player.rank }}</span>
+      <span class="name">{{ player.name }}</span>
+      <span>
+        {{ player.wins }} {{ player.wins > 1 ? 'victoires' : 'victoire' }}<br />
+        <small>{{ player.detail }}</small>
+      </span>
+    </li>
+  }
+</ol>
+@if (shamed()) {
+  <p class="shamed">
+    Record de honte pour {{ shamed() }}. Le groupe choisit le gage final, et on a le droit de
+    négocier.
+  </p>
+}
+@if (isHost()) {
+  <button type="button" class="btn" [disabled]="busy()" (click)="restart.emit()">
+    Rejouer avec les mêmes joueurs
+  </button>
+} @else {
+  <p class="muted">L'hôte peut relancer une partie.</p>
+}

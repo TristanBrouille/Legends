@@ -1,0 +1,90 @@
+<h2>{{ title() }}</h2>
+
+@if (toGive(); as sips) {
+  <section class="give">
+    <p class="give__title">Tu distribues {{ sips.totalLabel }}</p>
+    @if (sips.max < sips.total) {
+      <p>{{ sips.max }} maximum par personne</p>
+    }
+    <ul>
+      @for (target of targets(); track target.id) {
+        <li>
+          <span>{{ target.name }}</span>
+          <button
+            type="button"
+            [disabled]="target.sips === 0"
+            [attr.aria-label]="'Retirer une gorgée à ' + target.name"
+            (click)="add(target.id, -1)"
+          >
+            −
+          </button>
+          <strong>{{ target.sips }}</strong>
+          <button
+            type="button"
+            [disabled]="sips.left <= 0 || target.sips >= sips.max"
+            [attr.aria-label]="'Donner une gorgée à ' + target.name"
+            (click)="add(target.id, 1)"
+          >
+            +
+          </button>
+        </li>
+      }
+    </ul>
+    <button type="button" class="btn" [disabled]="sips.left !== 0 || busy()" (click)="send()">
+      {{ sips.left === 0 ? (sober() ? 'Et voilà !' : 'Santé !') : 'Il en reste ' + sips.left }}
+    </button>
+  </section>
+}
+
+@if (awards().length) {
+  <ul class="awards" aria-live="polite">
+    @for (award of awards(); track award.id) {
+      <li>
+        @if (award.gifts) {
+          <strong>{{ award.name }}</strong> {{ sober() ? 'refile' : 'fait boire' }} :
+          {{ award.gifts }}
+        } @else {
+          <strong>{{ award.name }}</strong> a {{ award.label }} à distribuer
+        }
+      </li>
+    }
+  </ul>
+}
+
+@if (flops(); as flop) {
+  <p class="flops">
+    <strong>Bide</strong>
+    {{ flop.names }} : {{ flop.each }}
+  </p>
+}
+
+@if (ranking().length) {
+  <ol class="answers">
+    @for (answer of ranking(); track answer.id) {
+      <li [class.winner]="answer.winner">
+        <span>{{ answer.text }}</span>
+        <small>
+          {{ answer.authorName }}, {{ answer.votes }}
+          {{ (answer.votes ?? 0) > 1 ? 'votes' : 'vote' }}
+        </small>
+      </li>
+    }
+  </ol>
+} @else {
+  <p class="muted">Personne n'a répondu à temps. Manche blanche !</p>
+}
+
+@if (isHost()) {
+  <div>
+    <button type="button" class="btn" [disabled]="busy()" (click)="next.emit()">
+      Roue des défis
+    </button>
+    @if (!isLast()) {
+      <button type="button" class="btn btn--quiet" [disabled]="busy()" (click)="finish.emit()">
+        Arrêter la partie ici
+      </button>
+    }
+  </div>
+} @else {
+  <p class="muted wait">L'hôte lance la suite.</p>
+}
