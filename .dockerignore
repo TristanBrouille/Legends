@@ -1,0 +1,6 @@
+.git
+**/node_modules
+**/.angular
+**/.idea
+**/target
+legends/src/main/resources/static

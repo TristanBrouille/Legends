@@ -30,6 +30,14 @@ anonymement. Le gagnant distribue des gorgées.
 Il faut créer le salon avec l'adresse IP, pas avec `localhost` : le QR code reprend l'adresse de la page.
 Si les téléphones n'accèdent pas au site, autoriser Java dans le pare-feu Windows pour les réseaux privés.
 
+## Mettre en ligne (Render, gratuit)
+
+Le `Dockerfile` construit le site et le serveur en une seule image. Sur https://dashboard.render.com : New > Web Service,
+choisir ce dépôt, Language « Docker », région Frankfurt, Instance Type « Free ». Chaque `git push` redéploie le jeu.
+
+La machine gratuite s'endort après 15 minutes sans visite : ouvrir le site une ou deux minutes avant de jouer. Éviter de
+pousser du code pendant une partie, les salons sont en mémoire.
+
 ## Images
 
 Les images sont les modèles de mèmes vierges les plus populaires d'Imgflip, sans clé ni inscription. Le PC a besoin

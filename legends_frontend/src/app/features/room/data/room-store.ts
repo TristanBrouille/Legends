@@ -8,6 +8,8 @@ import { GameSettings, Phase, Room } from './room.model';
 
 const RETRY_MS = 1500;
 const ERROR_MS = 5000;
+/** Un hébergement gratuit endort le serveur après 15 minutes sans requête, et le salon serait perdu. */
+const KEEP_ALIVE_MS = 5 * 60_000;
 
 /** Étapes où chaque action a un sens. */
 const PHASES = {
@@ -37,6 +39,7 @@ export class RoomStore implements OnDestroy {
   private source: EventSource | null = null;
   private retry: ReturnType<typeof setTimeout> | undefined;
   private readonly clock = setInterval(() => this.now.set(performance.now()), 250);
+  private readonly keepAlive = setInterval(() => this.ping(), KEEP_ALIVE_MS);
   private readonly now = signal(performance.now());
   private readonly deadline = signal<number | null>(null);
 
@@ -126,6 +129,7 @@ export class RoomStore implements OnDestroy {
 
   ngOnDestroy(): void {
     clearInterval(this.clock);
+    clearInterval(this.keepAlive);
     clearTimeout(this.retry);
     this.source?.close();
     document.removeEventListener('visibilitychange', this.onVisible);
@@ -200,6 +204,12 @@ export class RoomStore implements OnDestroy {
     }
     this.deadline.set(room.remainingMs === null ? null : performance.now() + room.remainingMs);
     this._room.set(room);
+  }
+
+  private ping(): void {
+    if (this.token && this.room()) {
+      this.api.view(this.code, this.token).catch(() => undefined);
+    }
   }
 
   private forget(): void {
