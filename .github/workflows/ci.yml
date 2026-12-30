@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regles:
+    name: Une branche numérotée, un seul commit
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Vérifier la branche et le commit
+        env:
+          BRANCHE: ${{ github.head_ref }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! [[ "$BRANCHE" =~ ^([0-9]+)-[a-z0-9-]+$ ]]; then
+            echo "::error::La branche doit s'appeler NUMERO-description, par exemple 2-mode-sombre."
+            exit 1
+          fi
+          ticket="${BASH_REMATCH[1]}"
+          nombre=$(git rev-list --count "$(git merge-base "$BASE" HEAD)..HEAD")
+          if [ "$nombre" -ne 1 ]; then
+            echo "::error::$nombre commits sur la branche, il en faut un seul : les regrouper (squash)."
+            exit 1
+          fi
+          titre=$(git log -1 --format=%s)
+          if [[ "$titre" != "[$ticket] "* ]]; then
+            echo "::error::Le message du commit doit commencer par [$ticket]."
+            exit 1
+          fi
+
+  site:
+    name: Site Angular
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: legends_frontend
+    env:
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: legends_frontend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run format:check
+      - run: npm run build
+
+  serveur:
+    name: Serveur Spring Boot
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: legends
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B verify
+
+  image:
+    name: Image Docker, démarrée pour de vrai
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t legends .
+      - name: Démarrer avec la mémoire de Render et créer un salon
+        run: |
+          docker run -d --name legends --memory 512m -e PORT=10000 -p 10000:10000 legends
+          for i in $(seq 1 60); do
+            curl -fs localhost:10000/ > /dev/null && break
+            sleep 1
+          done
+          curl -fsS localhost:10000/ | grep -q "<app-root>"
+          curl -fsS -X POST localhost:10000/api/rooms -H 'Content-Type: application/json' -d '{"name":"CI"}' | grep -q '"code"'
+      - name: Journaux du serveur
+        if: failure()
+        run: docker logs legends
