@@ -49,7 +49,7 @@ export class RoomPage implements OnInit {
         .join(', ') ?? '',
   );
 
-  protected readonly timed = computed(() => {
+  protected readonly waiting = computed(() => {
     const phase = this.store.room()?.phase;
     return phase === 'WRITING' || phase === 'VOTING';
   });

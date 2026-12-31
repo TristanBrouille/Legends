@@ -65,7 +65,7 @@ public class RoomService {
     public RoomView view(String code, String token) {
         Room room = room(code);
         synchronized (room) {
-            return RoomView.of(room, player(room, token), now());
+            return RoomView.of(room, player(room, token));
         }
     }
 
@@ -162,7 +162,7 @@ public class RoomService {
 
     public void answer(String code, String token, String stage, String text) {
         if (!actAt(code, token, stage, (room, id) -> room.answer(id, text, now()))) {
-            throw new GameException("Trop tard, le temps d'écriture est terminé.");
+            throw new GameException("Trop tard, l'écriture est terminée.");
         }
     }
 
@@ -207,7 +207,7 @@ public class RoomService {
      * N'agit que si la partie en est toujours à l'étape que le joueur avait sous les yeux.
      * Vérification et action se font sous le même verrou : deux votes simultanés ne se gênent pas.
      *
-     * @return faux si la partie avait déjà avancé (double appui, dernier vote, chrono écoulé)
+     * @return faux si la partie avait déjà avancé (double appui, dernier vote, hôte qui passe à la suite)
      */
     private boolean actAt(String code, String token, String stage, RoomAction action) {
         Room room = room(code);
@@ -223,9 +223,8 @@ public class RoomService {
     }
 
     private void broadcast(Room room) {
-        long now = now();
         for (Player player : room.players()) {
-            notifier.send(player.token(), RoomView.of(room, player, now));
+            notifier.send(player.token(), RoomView.of(room, player));
         }
     }
 

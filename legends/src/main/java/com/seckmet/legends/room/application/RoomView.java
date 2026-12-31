@@ -17,7 +17,6 @@ public record RoomView(
         String code,
         Phase phase,
         int round,
-        Long remainingMs,
         GameSettings settings,
         String myId,
         String hostId,
@@ -39,7 +38,7 @@ public record RoomView(
     public record AnswerView(String id, String text, boolean mine, String authorName, Integer votes, boolean winner) {
     }
 
-    static RoomView of(Room room, Player viewer, long now) {
+    static RoomView of(Room room, Player viewer) {
         boolean revealed = room.phase() == Phase.RESULTS || room.phase() == Phase.WHEEL
                 || room.phase() == Phase.FINISHED;
         List<Award> awards = room.awards();
@@ -48,7 +47,6 @@ public record RoomView(
                 room.code(),
                 room.phase(),
                 room.round(),
-                room.remainingMs(now).orElse(null),
                 room.settings(),
                 viewer.id(),
                 room.hostId(),

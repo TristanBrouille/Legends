@@ -5,8 +5,6 @@ export type Level = 'SOBER' | 'CHILL' | 'HARD';
 export interface GameSettings {
   level: Level;
   rounds: number;
-  writingSeconds: number;
-  votingSeconds: number;
 }
 
 export interface Player {
@@ -72,7 +70,6 @@ export interface Room {
   code: string;
   phase: Phase;
   round: number;
-  remainingMs: number | null;
   settings: GameSettings;
   myId: string;
   hostId: string;

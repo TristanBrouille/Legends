@@ -160,14 +160,18 @@ class RoomTest {
     }
 
     @Test
-    void leChronoFaitAvancerLaPartie() {
+    void sansChronoLaPartieAttendToutLeMondeOuLHote() {
+        room.connect(lea, 0);
         room.startRound(lea, IMAGE, 0);
         room.answer(lea, "a", 0);
         room.answer(tom, "b", 0);
-        assertFalse(room.tick(60_000));
-        assertTrue(room.tick(62_000));
+        assertFalse(room.tick(3_600_000));
+        assertEquals(Phase.WRITING, room.phase());
+        assertThrows(GameException.class, () -> room.skip(tom, 0));
+        room.skip(lea, 0);
         assertEquals(Phase.VOTING, room.phase());
-        assertTrue(room.tick(200_000));
+        assertFalse(room.tick(7_200_000));
+        room.skip(lea, 0);
         assertEquals(Phase.RESULTS, room.phase());
         assertTrue(room.awards().isEmpty());
     }

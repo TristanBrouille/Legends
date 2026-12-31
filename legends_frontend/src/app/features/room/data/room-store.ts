@@ -38,10 +38,7 @@ export class RoomStore implements OnDestroy {
   private token: string | null = null;
   private source: EventSource | null = null;
   private retry: ReturnType<typeof setTimeout> | undefined;
-  private readonly clock = setInterval(() => this.now.set(performance.now()), 250);
   private readonly keepAlive = setInterval(() => this.ping(), KEEP_ALIVE_MS);
-  private readonly now = signal(performance.now());
-  private readonly deadline = signal<number | null>(null);
 
   private readonly _room = signal<Room | null>(null);
   readonly room = this._room.asReadonly();
@@ -54,11 +51,6 @@ export class RoomStore implements OnDestroy {
   readonly isHost = computed(() => {
     const room = this.room();
     return !!room && room.myId === room.hostId;
-  });
-
-  readonly remainingSeconds = computed(() => {
-    const deadline = this.deadline();
-    return deadline === null ? null : Math.max(0, Math.ceil((deadline - this.now()) / 1000));
   });
 
   private readonly onVisible = () => {
@@ -128,7 +120,6 @@ export class RoomStore implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    clearInterval(this.clock);
     clearInterval(this.keepAlive);
     clearTimeout(this.retry);
     this.source?.close();
@@ -202,7 +193,6 @@ export class RoomStore implements OnDestroy {
       this.error.set('');
       scrollTo({ top: 0 });
     }
-    this.deadline.set(room.remainingMs === null ? null : performance.now() + room.remainingMs);
     this._room.set(room);
   }
 

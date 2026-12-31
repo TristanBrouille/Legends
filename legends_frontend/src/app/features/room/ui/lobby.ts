@@ -30,17 +30,7 @@ export class Lobby {
     key: NumberSetting;
     label: string;
     options: number[];
-    unit: string;
-  }[] = [
-    { key: 'rounds', label: 'Manches', options: [3, 5, 10, 15, 20], unit: '' },
-    {
-      key: 'writingSeconds',
-      label: "Temps d'écriture",
-      options: [30, 45, 60, 90, 120],
-      unit: ' s',
-    },
-    { key: 'votingSeconds', label: 'Temps de vote', options: [20, 30, 45, 60, 90], unit: ' s' },
-  ];
+  }[] = [{ key: 'rounds', label: 'Manches', options: [3, 5, 10, 15, 20] }];
 
   protected readonly levels: { level: Level; name: string; summary: string }[] = [
     {

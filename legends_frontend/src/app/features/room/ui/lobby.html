@@ -67,12 +67,12 @@
         >
           @for (option of field.options; track option) {
             <option [value]="option" [selected]="option === room().settings[field.key]">
-              {{ option }}{{ field.unit }}
+              {{ option }}
             </option>
           }
         </select>
       } @else {
-        <strong>{{ room().settings[field.key] }}{{ field.unit }}</strong>
+        <strong>{{ room().settings[field.key] }}</strong>
       }
     }
   </div>
