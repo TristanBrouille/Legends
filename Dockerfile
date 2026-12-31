@@ -3,7 +3,7 @@ FROM node:22-alpine AS site
 WORKDIR /app/legends_frontend
 ENV NG_CLI_ANALYTICS=false
 COPY legends_frontend/package.json legends_frontend/package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY legends_frontend/ ./
 RUN npm run build
 
