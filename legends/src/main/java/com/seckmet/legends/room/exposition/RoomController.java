@@ -44,7 +44,7 @@ public class RoomController {
     public record NameRequest(@NotNull String name) {
     }
 
-    public record SettingsRequest(@NotNull Level level, int rounds, int writingSeconds, int votingSeconds) {
+    public record SettingsRequest(@NotNull Level level, int rounds) {
     }
 
     public record AnswerRequest(@NotNull String text) {
@@ -104,7 +104,7 @@ public class RoomController {
     void settings(@PathVariable String code, @RequestHeader(TOKEN) String token, 
             @Valid @RequestBody SettingsRequest r) {
         service.changeSettings(code, token,
-                new GameSettings(r.level(), r.rounds(), r.writingSeconds(), r.votingSeconds()));
+                new GameSettings(r.level(), r.rounds()));
     }
 
     @PostMapping("/{code}/next")

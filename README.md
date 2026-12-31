@@ -48,6 +48,7 @@ Pour bannir un modèle, ajouter son nom (affiché sous l'image) à la liste `EXC
 ## Règles
 
 - 3 à 16 joueurs. On ne vote pas pour soi.
+- Pas de chrono : la manche avance quand tout le monde a répondu ou voté, ou quand l'hôte appuie sur « Passer à la suite ».
 - **Bide** : aucun vote reçu, ou pas de légende envoyée. 1 gorgée (2 en Costaud).
 - **Victoire** : le gagnant distribue. Son palier monte à chaque victoire (Tranquille 1 à 4, Costaud 2 à 6), puis il est
   multiplié par la taille du groupe : ×1 jusqu'à 4 joueurs, ×2 jusqu'à 8, ×3 jusqu'à 12, ×4 jusqu'à 16.

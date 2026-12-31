@@ -20,8 +20,6 @@ public final class Room {
     public static final int MIN_PLAYERS = 3;
     public static final int MAX_PLAYERS = 16;
     public static final int MAX_ANSWER_LENGTH = 160;
-    /** Marge laissée aux téléphones pour envoyer un brouillon à la dernière seconde. */
-    static final long GRACE_MS = 1_500;
     static final long HOST_ABSENCE_MS = 30_000;
 
     private final String code;
@@ -33,7 +31,6 @@ public final class Room {
     private Phase phase = Phase.LOBBY;
     private int round;
     private RoundImage image;
-    private Long deadline;
     private long lastActivity;
     private long version;
 
@@ -170,7 +167,6 @@ public final class Room {
         round++;
         image = newImage;
         phase = Phase.WRITING;
-        startTimer(settings.writingSeconds(), now);
         touch(now);
     }
 
@@ -290,7 +286,6 @@ public final class Room {
     public void changeImage(String playerId, RoundImage newImage, long now) {
         checkCanChangeImage(playerId);
         image = newImage;
-        startTimer(settings.writingSeconds(), now);
         touch(now);
     }
 
@@ -374,14 +369,6 @@ public final class Room {
     /** À appeler régulièrement. Renvoie vrai si l'état du salon a changé. */
     public boolean tick(long now) {
         long before = version;
-        if (deadline != null && now >= deadline + GRACE_MS) {
-            if (phase == Phase.WRITING) {
-                openVote(now);
-            } else {
-                closeVote(now);
-            }
-            version++;
-        }
         Player host = players.get(hostId);
         if (host != null && host.absentSince(now, HOST_ABSENCE_MS)) {
             players.values().stream().filter(Player::connected).findFirst().ifPresent(next -> {
@@ -415,8 +402,6 @@ public final class Room {
         if (ballot.size() < 2) {
             // Une seule réponse : elle gagne d'office. Aucune : manche blanche.
             endRound(ballot);
-        } else {
-            startTimer(settings.votingSeconds(), now);
         }
     }
 
@@ -437,7 +422,6 @@ public final class Room {
         flopped.forEach(p -> p.take(settings.level().flopSips()));
         flops = flopped.stream().map(p -> new Gift(p.name(), settings.level().flopSips())).toList();
         phase = Phase.RESULTS;
-        deadline = null;
     }
 
     /** Aucun vote reçu, ou aucune légende envoyée. */
@@ -457,11 +441,6 @@ public final class Room {
         votes.clear();
         awards.clear();
         wheel = null;
-        deadline = null;
-    }
-
-    private void startTimer(int seconds, long now) {
-        deadline = now + seconds * 1_000L;
     }
 
     private void touch(long now) {
@@ -517,10 +496,6 @@ public final class Room {
 
     public Optional<String> voteOf(String playerId) {
         return Optional.ofNullable(votes.get(playerId));
-    }
-
-    public Optional<Long> remainingMs(long now) {
-        return Optional.ofNullable(deadline).map(d -> Math.max(0, d - now));
     }
 
     public boolean inactiveSince(long now, long delayMs) {

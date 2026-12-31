@@ -27,11 +27,8 @@
     </button>
   </header>
 
-  @if (timed() && store.remainingSeconds() !== null) {
-    <div class="timer" [class.timer--low]="store.remainingSeconds()! <= 10">
-      <strong role="timer">{{ store.remainingSeconds() }} s</strong>
-      <span>{{ doneCount() }} sur {{ room.players.length }} ont fini</span>
-    </div>
+  @if (waiting()) {
+    <p class="progress">{{ doneCount() }} sur {{ room.players.length }} ont fini</p>
   }
 
   <div class="stack">
@@ -53,7 +50,6 @@
       @case ('WRITING') {
         <app-writing
           [sent]="room.myAnswer"
-          [remaining]="store.remainingSeconds()"
           [busy]="store.busy()"
           (answer)="store.act('answer', { text: $event })"
         />
@@ -105,7 +101,7 @@
       <app-challenges [challenges]="room.activeChallenges" [myId]="room.myId" />
     }
 
-    @if (timed()) {
+    @if (waiting()) {
       @if (waitingFor()) {
         <p class="muted waiting">On attend : {{ waitingFor() }}</p>
       }
